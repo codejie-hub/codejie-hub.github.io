@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">ART-VS：粗对齐之后，增加空间采样密度</title><desc id="desc">同一骨干输入 r=256、patch=16；原图为 1440×1080。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">ART-VS：粗对齐之后，增加空间采样密度</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">同一骨干输入 r=256、patch=16；原图为 1440×1080</text>
+<rect x="40" y="130" width="420" height="365" rx="12" fill="#f8fafc" stroke="#d9e3ed" stroke-width="2"/>
+<rect x="540" y="130" width="420" height="365" rx="12" fill="#f6faf8" stroke="#d9e3ed" stroke-width="2"/>
+<text x="250" y="173" font-size="26" fill="#4264ad" text-anchor="middle" font-weight="700">粗阶段：整图一次编码</text>
+<text x="750" y="173" font-size="26" fill="#198477" text-anchor="middle" font-weight="700">精化阶段：6×6 独立 tile</text>
+<rect x="80" y="220" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="122" y="220" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="164" y="220" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="206" y="220" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="80" y="262" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="122" y="262" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="164" y="262" width="40" height="40" rx="1" fill="#4264ad" stroke="#4264ad" stroke-width="2"/>
+<rect x="206" y="262" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="80" y="304" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="122" y="304" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="164" y="304" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="206" y="304" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="80" y="346" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="122" y="346" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="164" y="346" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<rect x="206" y="346" width="40" height="40" rx="1" fill="#f0f6f8" stroke="#4264ad" stroke-width="2"/>
+<text x="350" y="245" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="400">16×16</text>
+<text x="350" y="287" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="400">空间 token</text>
+<text x="350" y="329" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="400">全图搜索</text>
+<text x="250" y="445" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">原图步长：90 × 67.5 px</text>
+<rect x="567" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="208" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="567" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="242" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="567" y="276" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="276" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="276" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="276" width="32" height="32" rx="1" fill="#198477" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="276" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="276" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="567" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="310" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="567" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="344" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="567" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="601" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="635" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="669" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="703" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<rect x="737" y="378" width="32" height="32" rx="1" fill="#f0f6f8" stroke="#198477" stroke-width="2"/>
+<text x="865" y="245" font-size="22" fill="#198477" text-anchor="middle" font-weight="400">每块 16×16</text>
+<text x="865" y="287" font-size="22" fill="#198477" text-anchor="middle" font-weight="400">合计 96×96</text>
+<text x="865" y="329" font-size="22" fill="#198477" text-anchor="middle" font-weight="400">同 tile 搜索</text>
+<text x="750" y="445" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">原图步长：15 × 11.25 px</text>
+<path d="M465,310 L530,310" fill="none" stroke="#b57836" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="500" y="535" font-size="27" fill="#253247" text-anchor="middle" font-weight="400">采样更细，同时限制上下文与搜索范围</text>
+<path d="M40,564 L960,564" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="596" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">网格示意：左侧未逐格画出全部 token；分块不会生成传感器没有采集到的细节。</text>
+</svg>

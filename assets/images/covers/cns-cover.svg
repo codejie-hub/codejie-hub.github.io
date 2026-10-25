@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">CNS：从对应图到神经视觉伺服</title><desc id="desc">对应编码、时序记忆与距离解耦。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1200" height="630" rx="0" fill="#f7f9fc" stroke="none" stroke-width="2"/>
+<rect x="48" y="65" width="8" height="500" rx="4" fill="#218578" stroke="none" stroke-width="2"/>
+<text x="86" y="115" font-size="20" fill="#218578" text-anchor="start" font-weight="700">CODEJIE  /  RESEARCH NOTES</text>
+<text x="86" y="185" font-size="25" fill="#64748b" text-anchor="start" font-weight="400">视觉伺服</text>
+<text x="86" y="285" font-size="68" fill="#253247" text-anchor="start" font-weight="700">CNS</text>
+<text x="88" y="425" font-size="26" fill="#637084" text-anchor="start" font-weight="400">对应图 · 时序记忆</text>
+<text x="88" y="463" font-size="26" fill="#637084" text-anchor="start" font-weight="400">距离解耦 · 神经控制</text>
+<text x="88" y="565" font-size="19" fill="#218578" text-anchor="start" font-weight="400">方法理解  /  公式推导  /  工程笔记</text>
+<rect x="705" y="145" width="455" height="360" rx="14" fill="#fff" stroke="#e0e6ee" stroke-width="2"/>
+<text x="932" y="185" font-size="23" fill="#218578" text-anchor="middle" font-weight="700">对应关系 → 图编码</text>
+<path d="M755,240 L830,215" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M755,240 L805,300" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M755,240 L745,325" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M830,215 L900,260" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M830,215 L805,300" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M900,260 L805,300" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M900,260 L900,325" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M805,300 L745,325" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<path d="M805,300 L900,325" fill="none" stroke="#b6d7d1" stroke-width="3"/>
+<circle cx="755" cy="240" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<circle cx="830" cy="215" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<circle cx="900" cy="260" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<circle cx="805" cy="300" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<circle cx="745" cy="325" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<circle cx="900" cy="325" r="9" fill="#218578" stroke="none" stroke-width="3"/>
+<path d="M931,273 L978,273" fill="none" stroke="#218578" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="990" y="220" width="135" height="105" rx="12" fill="#f8fafc" stroke="#218578" stroke-width="2"/>
+<text x="1057.5" y="264.5" font-size="24" fill="#218578" text-anchor="middle" font-weight="400">时序</text>
+<text x="1057.5" y="298.5" font-size="24" fill="#218578" text-anchor="middle" font-weight="400">状态</text>
+<path d="M1058,329 L1058,369" fill="none" stroke="#218578" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="745" y="388" width="380" height="70" rx="12" fill="#edf7f4" stroke="#218578" stroke-width="2"/>
+<text x="935" y="431" font-size="22" fill="#218578" text-anchor="middle" font-weight="400">方向 + 幅值 → 相机速度</text>
+<text x="935" y="485" font-size="18" fill="#637084" text-anchor="middle" font-weight="400">平移尺度由距离先验恢复</text>
+</svg>

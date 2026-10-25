@@ -209,3 +209,58 @@
   asset: embodied-expectile
   size: full
   caption: 等概率零和二的均值、expectile 与分位数手算对照。
+- post: art-vs
+  section: '7.'
+  asset: artvs-tile-support
+  size: full
+  caption: 粗阶段与分块阶段的有效采样密度及搜索范围。
+- post: art-vs
+  section: '9.'
+  asset: artvs-coordinate-map
+  size: full
+  caption: patch、tile、ROI 与原图相机坐标之间的教学换算。
+- post: art-vs
+  section: '10.'
+  asset: artvs-attention-cost
+  size: full
+  caption: 相同 token 数下的全局与分块二次交互项比较。
+- post: dino
+  section: '3.'
+  asset: dino-multicrop
+  size: full
+  caption: 教师全局视图与学生跨视图的监督配对。
+- post: dino
+  section: '5.'
+  asset: dino-two-ema
+  size: full
+  caption: 教师参数 EMA 与 logit 中心 EMA 的状态区别。
+- post: dino
+  section: '6.'
+  asset: dino-collapse
+  size: full
+  caption: 两种坍塌与有区分分配的条件熵、边际熵对照。
+- post: dino
+  section: '10.'
+  asset: dino-feature-use
+  size: full
+  caption: CLS、patch、注意力与投影头的用途。
+- post: dinov2
+  section: '3.'
+  asset: dinov2-objectives
+  size: full
+  caption: DINO、iBOT 与 KoLeo 分别约束的张量。
+- post: dinov2
+  section: '6.'
+  asset: dinov2-sinkhorn
+  size: full
+  caption: Sinkhorn-Knopp 的两个归一化方向与有限步边际。
+- post: dinov2
+  section: '8.'
+  asset: dinov2-teachers
+  size: full
+  caption: 从头训练的动量教师与小模型蒸馏的冻结教师。
+- post: dinov2
+  section: '10.'
+  asset: dinov2-token-layout
+  size: full
+  caption: CLS、register 与空间 patch 的序列布局。

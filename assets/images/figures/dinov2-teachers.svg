@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title desc">
+<title id="title">DINOv2 的两种教师角色</title><desc id="desc">自监督预训练与向小模型蒸馏：目标来源和 EMA 的对象不同。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">DINOv2 的两种教师角色</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">自监督预训练与向小模型蒸馏：目标来源和 EMA 的对象不同</text>
+<rect x="40" y="130" width="440" height="405" rx="12" fill="#f7f9fc" stroke="#d7dfe9" stroke-width="2"/>
+<text x="260" y="174" font-size="27" fill="#4264ad" text-anchor="middle" font-weight="700">A. 从头训练大模型</text>
+<rect x="520" y="130" width="440" height="405" rx="12" fill="#f7f9fc" stroke="#d7dfe9" stroke-width="2"/>
+<text x="740" y="174" font-size="27" fill="#4264ad" text-anchor="middle" font-weight="700">B. 蒸馏较小模型</text>
+<rect x="80" y="210" width="360" height="75" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="260.0" y="255.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">学生：梯度更新</text>
+<rect x="80" y="385" width="360" height="75" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="260.0" y="430.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">同结构教师：EMA 更新</text>
+<path d="M170,295 L170,375" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="155" y="339" font-size="21" fill="#198477" text-anchor="end" font-weight="400">权重 EMA</text>
+<path d="M350,375 L350,295" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="365" y="339" font-size="21" fill="#4264ad" text-anchor="start" font-weight="400">目标</text>
+<text x="260" y="505" font-size="23" fill="#198477" text-anchor="middle" font-weight="400">教师随学生缓慢变化</text>
+<rect x="560" y="210" width="360" height="65" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="740.0" y="250.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">ViT-g 教师：冻结</text>
+<path d="M740,285 L740,325" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="835" y="312" font-size="20" fill="#198477" text-anchor="middle" font-weight="400">目标</text>
+<rect x="560" y="335" width="360" height="65" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="740.0" y="375.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">小学生：梯度更新</text>
+<path d="M740,410 L740,450" fill="none" stroke="#b57836" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="825" y="437" font-size="20" fill="#b57836" text-anchor="middle" font-weight="400">另存 EMA</text>
+<rect x="560" y="460" width="360" height="55" rx="12" fill="#f8fafc" stroke="#b57836" stroke-width="2"/>
+<text x="740.0" y="495.5" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">学生 EMA：最终模型</text>
+<path d="M40,554 L960,554" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="586" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">蒸馏阶段去掉输入 masking 与 stochastic depth；保留局部表征对齐目标。</text>
+</svg>

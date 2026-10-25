@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">骨干特征、注意力和训练头：不要混用</title><desc id="desc">同一个 ViT 中存在不同对象；先明确任务，再选择读出位置。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">骨干特征、注意力和训练头：不要混用</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">同一个 ViT 中存在不同对象；先明确任务，再选择读出位置</text>
+<rect x="45" y="235" width="220" height="120" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="155.0" y="287.0" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">ViT 骨干</text>
+<text x="155.0" y="321.0" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">图像 → token</text>
+<path d="M275,295 L360,167" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="370" y="135" width="270" height="65" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="505.0" y="175.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">CLS 向量 D</text>
+<path d="M650,167 L715,167" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="725" y="135" width="235" height="65" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="842.5" y="175.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">整图检索 / 分类</text>
+<path d="M275,295 L360,267" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="370" y="235" width="270" height="65" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="505.0" y="275.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">patch 矩阵 N×D</text>
+<path d="M650,267 L715,267" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="725" y="235" width="235" height="65" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="842.5" y="275.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">空间对应 / 稠密读出</text>
+<path d="M275,295 L360,367" fill="none" stroke="#b57836" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="370" y="335" width="270" height="65" rx="12" fill="#f8fafc" stroke="#b57836" stroke-width="2"/>
+<text x="505.0" y="375.5" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">注意力矩阵</text>
+<path d="M650,367 L715,367" fill="none" stroke="#b57836" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="725" y="335" width="235" height="65" rx="12" fill="#f8fafc" stroke="#b57836" stroke-width="2"/>
+<text x="842.5" y="375.5" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">聚合权重 / 热图分析</text>
+<path d="M275,295 L360,467" fill="none" stroke="#b15e7b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="370" y="435" width="270" height="65" rx="12" fill="#f8fafc" stroke="#b15e7b" stroke-width="2"/>
+<text x="505.0" y="475.5" font-size="24" fill="#b15e7b" text-anchor="middle" font-weight="400">CLS → 投影头 K</text>
+<path d="M650,467 L715,467" fill="none" stroke="#b15e7b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="725" y="435" width="235" height="65" rx="12" fill="#f8fafc" stroke="#b15e7b" stroke-width="2"/>
+<text x="842.5" y="475.5" font-size="24" fill="#b15e7b" text-anchor="middle" font-weight="400">自监督训练分布</text>
+<path d="M40,544 L960,544" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="576" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">patch 特征包含全局上下文；注意力不是像素类别概率；K 不是类别数。</text>
+</svg>

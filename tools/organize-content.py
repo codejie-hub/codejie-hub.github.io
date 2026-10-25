@@ -32,7 +32,7 @@ POSTS = [
     ('2026-09-18-pid-mpc-control', '运动学与控制', 'tutorial', 'PID 与 MPC', '反馈纠偏 · 滚动优化 · 显式约束', 'pid-responses'),
     ('2026-09-19-diffusion-policy', '机器人学习与 VLA', 'paper', 'Diffusion Policy', '多峰动作 · 条件去噪 · 滚动执行', 'action-modes'),
     ('2026-09-19-rl-base', '强化学习', 'tutorial', '强化学习基础', 'Bellman · MC / TD · 策略优化', 'bellman-backup'),
-    ('2026-09-19-visual-servoing-survey', '视觉伺服', 'survey', '视觉伺服', 'IBVS · ViT-VS · CNS', 'camera-projection'),
+    ('2026-09-19-visual-servoing-survey', '视觉伺服', 'paper', 'ViT-VS', 'IBVS · 语义匹配 · 分层分箱', 'camera-projection'),
     ('2026-09-21-hilserl', '强化学习', 'paper', 'HIL-SERL', '人工纠偏 · 回放学习 · 真机控制', 'hil-actor-critic'),
     ('2026-09-21-pi0.5', '机器人学习与 VLA', 'paper', 'π0.5', '异构数据 · FAST · 连续动作', 'pi05-data'),
     ('2026-09-23-robot-manipulation-survey', '机器人学习与 VLA', 'survey', '机器人操作路线', '七条路线 · 数据 · 泛化 · 闭环', 'research-routes'),
@@ -66,7 +66,7 @@ MERMAID_CAPTIONS = {
     'pid-mpc-control': ['参考值、误差、控制器与对象组成负反馈闭环。', 'MPC 用模型预测与带约束优化生成当前执行量，再根据新测量重新求解。'],
     'diffusion-policy': ['训练流程：观测条件固定后，采样噪声等级并回归噪声。', '运行流程：内部多步去噪与外部滚动观测是两个时间层级。'],
     'rl-base': ['从 MDP、Bellman 方程到价值学习与策略优化的阅读路线。', '正文使用的两步决策例子，终止后的后续价值为零。'],
-    'visual-servoing-survey': ['视觉前端、控制器与机器人执行共同形成视觉反馈闭环。', 'ViT-VS 与 CNS 在视觉对应及控制映射中的分工；两者不是必须串联的模块。'],
+    'visual-servoing-survey': ['视觉前端、控制器与机器人执行共同形成视觉反馈闭环。'],
     'hilserl': ['HIL-SERL 系统：执行、人工接管、经验回放与参数学习相互连接。', '在线接管经验进入两类回放池，训练 batch 从两池分别采样。'],
     'pi0.5': ['同一个 VLA 分别完成高层语义决策与低层连续动作生成。', '两阶段训练及训练后运行路径，数据选择随阶段改变。', 'Knowledge Insulation 关联工作的梯度隔离示意；不应当作 π0.5 原论文的同义名称。'],
 }

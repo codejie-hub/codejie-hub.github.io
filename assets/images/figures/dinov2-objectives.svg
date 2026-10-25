@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+<title id="title">DINOv2：全局一致、局部预测与空间分布</title><desc id="desc">教师读未遮挡全局视图；学生全局输入可被遮挡，另有局部 crops。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">DINOv2：全局一致、局部预测与空间分布</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">教师读未遮挡全局视图；学生全局输入可被遮挡，另有局部 crops</text>
+<rect x="40" y="130" width="920" height="130" rx="12" fill="#f5f8fd" stroke="#d7dfe9" stroke-width="2"/>
+<text x="65" y="163" font-size="24" fill="#4264ad" text-anchor="start" font-weight="700">图像级</text>
+<rect x="65" y="185" width="275" height="55" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="202.5" y="220.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">学生 CLS → 全局头</text>
+<rect x="655" y="185" width="275" height="55" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="792.5" y="220.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">教师 CLS → 全局头</text>
+<path d="M645,213 L350,213" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="500" y="185" font-size="22" fill="#4264ad" text-anchor="middle" font-weight="400">跨视图交叉熵</text>
+<rect x="40" y="285" width="920" height="130" rx="12" fill="#f3f9f6" stroke="#d7dfe9" stroke-width="2"/>
+<text x="65" y="318" font-size="24" fill="#198477" text-anchor="start" font-weight="700">patch 级</text>
+<rect x="65" y="340" width="275" height="55" rx="12" fill="#f8fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="202.5" y="375.5" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">学生遮挡处 → 局部头</text>
+<rect x="655" y="340" width="275" height="55" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="792.5" y="375.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">教师同位置 → 局部头</text>
+<path d="M645,368 L350,368" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="500" y="340" font-size="22" fill="#198477" text-anchor="middle" font-weight="400">同几何视图交叉熵</text>
+<rect x="40" y="440" width="920" height="125" rx="12" fill="#fbf7f1" stroke="#d7dfe9" stroke-width="2"/>
+<text x="65" y="475" font-size="24" fill="#b57836" text-anchor="start" font-weight="700">骨干正则</text>
+<text x="500" y="520" font-size="27" fill="#b57836" text-anchor="middle" font-weight="700">学生 CLS 归一化 → 最近邻距离 → KoLeo</text>
+<path d="M40,614 L960,614" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="646" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">头部输出是原型分布；KoLeo 用骨干向量。教师目标全部 stop-gradient。</text>
+</svg>

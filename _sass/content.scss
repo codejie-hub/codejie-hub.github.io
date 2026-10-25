@@ -92,6 +92,10 @@ article .content .article-figure img {
   object-fit: contain;
   filter: none;
 }
+// ART-VS paper PNGs contain transparent areas with black diagram labels.
+.glightbox-container .gslide-image img[src*="/assets/images/posts/art-vs/"] {
+  background: #fff;
+}
 .article-figure figcaption, .demo-frame figcaption {
   display: block;
   margin: 10px 0 0;

@@ -20,7 +20,7 @@
   color: "#8064a8"
 - name: 大模型基础
   slug: multimodal-models
-  description: Transformer、语言模型模块与高效微调。
+  description: Transformer、视觉表征与大模型训练方法。
   color: "#367d9d"
 - name: 生成模型
   slug: generative-models

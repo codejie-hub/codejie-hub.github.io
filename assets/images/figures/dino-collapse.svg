@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" role="img" aria-labelledby="title desc">
+<title id="title">区分两种坍塌：看样本内与样本间</title><desc id="desc">每个矩阵：行是 4 个样本，列是 4 个原型；深色表示概率 1，浅蓝表示 1/4。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">区分两种坍塌：看样本内与样本间</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">每个矩阵：行是 4 个样本，列是 4 个原型；深色表示概率 1，浅蓝表示 1/4</text>
+<text x="175" y="155" font-size="25" fill="#4264ad" text-anchor="middle" font-weight="700">单方向坍塌</text>
+<rect x="95" y="190" width="37" height="37" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="135" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="175" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="215" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="95" y="230" width="37" height="37" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="135" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="175" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="215" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="95" y="270" width="37" height="37" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="135" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="175" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="215" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="95" y="310" width="37" height="37" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="135" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="175" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="215" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<text x="175" y="391" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">平均 H(qᵢ) = 0</text>
+<text x="175" y="435" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">H(平均 qᵢ) = 0</text>
+<text x="175" y="480" font-size="25" fill="#4264ad" text-anchor="middle" font-weight="700">差值 = 0</text>
+<text x="500" y="155" font-size="25" fill="#b15e7b" text-anchor="middle" font-weight="700">均匀坍塌</text>
+<rect x="420" y="190" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="460" y="190" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="500" y="190" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="540" y="190" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="420" y="230" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="460" y="230" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="500" y="230" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="540" y="230" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="420" y="270" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="460" y="270" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="500" y="270" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="540" y="270" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="420" y="310" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="460" y="310" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="500" y="310" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<rect x="540" y="310" width="37" height="37" rx="3" fill="#91b5cb" stroke="none" stroke-width="2"/>
+<text x="500" y="391" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">平均 H(qᵢ) = log 4</text>
+<text x="500" y="435" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">H(平均 qᵢ) = log 4</text>
+<text x="500" y="480" font-size="25" fill="#b15e7b" text-anchor="middle" font-weight="700">差值 = 0</text>
+<text x="825" y="155" font-size="25" fill="#198477" text-anchor="middle" font-weight="700">有区分的分配</text>
+<rect x="745" y="190" width="37" height="37" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="785" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="825" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="865" y="190" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="745" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="785" y="230" width="37" height="37" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="825" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="865" y="230" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="745" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="785" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="825" y="270" width="37" height="37" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="865" y="270" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="745" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="785" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="825" y="310" width="37" height="37" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="865" y="310" width="37" height="37" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<text x="825" y="391" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">平均 H(qᵢ) = 0</text>
+<text x="825" y="435" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">H(平均 qᵢ) = log 4</text>
+<text x="825" y="480" font-size="25" fill="#198477" text-anchor="middle" font-weight="700">差值 = log 4</text>
+<path d="M40,534 L960,534" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="566" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">这是熵定义下的极端算例；多样的分配不自动等于正确的视觉语义。</text>
+</svg>

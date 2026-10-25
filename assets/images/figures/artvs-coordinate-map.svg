@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">从 patch 索引到原图坐标</title><desc id="desc">行列 (i,j) ≠ 横纵 (u,v)；先加 tile 偏移，再分别还原横纵尺度。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">从 patch 索引到原图坐标</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">行列 (i,j) ≠ 横纵 (u,v)；先加 tile 偏移，再分别还原横纵尺度</text>
+<rect x="30" y="145" width="215" height="112" rx="12" fill="#f7fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="137.5" y="185" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">patch 行列</text>
+<text x="137.5" y="224" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">(i,j)=(4,5)</text>
+<rect x="275" y="145" width="215" height="112" rx="12" fill="#f7fafc" stroke="#198477" stroke-width="2"/>
+<text x="382.5" y="185" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">tile 内中心</text>
+<text x="382.5" y="224" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">(u,v)=(88,72)</text>
+<path d="M250,200 L268,200" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="520" y="145" width="215" height="112" rx="12" fill="#f7fafc" stroke="#b57836" stroke-width="2"/>
+<text x="627.5" y="185" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">tile 画布坐标</text>
+<text x="627.5" y="224" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">(856,584)</text>
+<path d="M495,200 L513,200" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="765" y="145" width="215" height="112" rx="12" fill="#f7fafc" stroke="#4264ad" stroke-width="2"/>
+<text x="872.5" y="185" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">原图像素</text>
+<text x="872.5" y="224" font-size="22" fill="#253247" text-anchor="middle" font-weight="400">(802.5,410.625)</text>
+<path d="M740,200 L758,200" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="500" y="300" font-size="24" fill="#253247" text-anchor="middle" font-weight="400">tile 行列 (a,b)=(2,3)  ·  r=256  ·  patch=16  ·  n=6</text>
+<rect x="45" y="340" width="910" height="115" rx="12" fill="#f4f8f7" stroke="#198477" stroke-width="2"/>
+<text x="75" y="382" font-size="26" fill="#198477" text-anchor="start" font-weight="400">ROI 模式：用 ROI 宽高逆缩放，再加回左上角 (u₀,v₀)</text>
+<text x="75" y="425" font-size="24" fill="#253247" text-anchor="start" font-weight="400">参考侧与当前侧分别保存裁剪位置、尺度和网格布局</text>
+<text x="500" y="505" font-size="26" fill="#253247" text-anchor="middle" font-weight="400">原图像素 → 对齐深度 + 原图内参 → 规范化坐标</text>
+<text x="500" y="550" font-size="21" fill="#253247" text-anchor="middle" font-weight="400">例：fx=fy=1000，(cx,cy)=(720,540) → (x,y)=(0.0825,−0.129375)</text>
+<path d="M40,594 L960,594" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="626" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">连续 patch 中心约定；实际 resize 的像素中心和取整方式需要与实现统一。</text>
+</svg>

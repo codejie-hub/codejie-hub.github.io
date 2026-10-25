@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title desc">
+<title id="title">Sinkhorn-Knopp：交替控制两个方向的边际</title><desc id="desc">Q 的行是原型 K，列是样本 B；从正的打分矩阵开始。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">Sinkhorn-Knopp：交替控制两个方向的边际</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">Q 的行是原型 K，列是样本 B；从正的打分矩阵开始</text>
+<rect x="60" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="92" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="124" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="156" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="188" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="220" y="190" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="60" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="92" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="124" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="156" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="188" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="220" y="222" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="60" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="92" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="124" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="156" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="188" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="220" y="254" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="60" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="92" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="124" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="156" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="188" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<rect x="220" y="286" width="29" height="29" rx="3" fill="#4264ad" stroke="none" stroke-width="2"/>
+<text x="155" y="165" font-size="25" fill="#4264ad" text-anchor="middle" font-weight="700">K × B</text>
+<text x="155" y="370" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="400">正矩阵 Q</text>
+<path d="M265,255 L340,255" fill="none" stroke="#4264ad" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="355" y="185" width="240" height="145" rx="12" fill="#f8fafc" stroke="#198477" stroke-width="2"/>
+<text x="475.0" y="249.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">每行归一化</text>
+<text x="475.0" y="283.5" font-size="24" fill="#198477" text-anchor="middle" font-weight="400">原型总量 → 1/K</text>
+<path d="M605,255 L680,255" fill="none" stroke="#198477" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="695" y="185" width="255" height="145" rx="12" fill="#f8fafc" stroke="#b57836" stroke-width="2"/>
+<text x="822.5" y="249.5" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">每列归一化</text>
+<text x="822.5" y="283.5" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">样本总量 → 1/B</text>
+<path d="M820,345 L820,405" fill="none" stroke="#b57836" stroke-width="3"/>
+<path d="M820,405 L475,405" fill="none" stroke="#b57836" stroke-width="3"/>
+<path d="M475,405 L475,345" fill="none" stroke="#b57836" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="650" y="447" font-size="24" fill="#b57836" text-anchor="middle" font-weight="400">交替迭代：官方默认 3 轮</text>
+<text x="500" y="505" font-size="27" fill="#253247" text-anchor="middle" font-weight="700">最终 q = B · Qᵀ  →  每个样本的目标分布</text>
+<path d="M40,554 L960,554" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="586" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">有限次迭代：最终样本概率和为 1，原型边际通常仅近似平衡。</text>
+</svg>

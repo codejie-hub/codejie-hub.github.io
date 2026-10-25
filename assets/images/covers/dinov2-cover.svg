@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">DINOv2</title><desc id="desc">全局与局部 · 稠密特征。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1200" height="630" rx="0" fill="#f7f9fc" stroke="none" stroke-width="2"/>
+<rect x="48" y="65" width="8" height="500" rx="4" fill="#198477" stroke="none" stroke-width="2"/>
+<text x="86" y="115" font-size="20" fill="#198477" text-anchor="start" font-weight="700">CODEJIE  /  LEARNING NOTES</text>
+<text x="86" y="185" font-size="25" fill="#64748b" text-anchor="start" font-weight="400">大模型基础 · 自监督视觉</text>
+<text x="86" y="295" font-size="70" fill="#253247" text-anchor="start" font-weight="700">DINOv2</text>
+<text x="88" y="415" font-size="27" fill="#637084" text-anchor="start" font-weight="400">全局与局部 · 稠密特征</text>
+<text x="88" y="465" font-size="23" fill="#637084" text-anchor="start" font-weight="400">公式推导 · 代码实践 · 具身应用</text>
+<text x="88" y="565" font-size="19" fill="#198477" text-anchor="start" font-weight="400">DINO VISUAL REPRESENTATION SERIES</text>
+<rect x="720" y="145" width="435" height="360" rx="14" fill="#fff" stroke="#d7dfe9" stroke-width="2"/>
+<text x="937" y="195" font-size="25" fill="#198477" text-anchor="middle" font-weight="700">GLOBAL + PATCH</text>
+<rect x="770" y="235" width="36" height="36" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="809" y="235" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="848" y="235" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="887" y="235" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="926" y="235" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="770" y="274" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="809" y="274" width="36" height="36" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="848" y="274" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="887" y="274" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="926" y="274" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="770" y="313" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="809" y="313" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="848" y="313" width="36" height="36" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="887" y="313" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="926" y="313" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="770" y="352" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="809" y="352" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="848" y="352" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="887" y="352" width="36" height="36" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="926" y="352" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="770" y="391" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="809" y="391" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="848" y="391" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="887" y="391" width="36" height="36" rx="3" fill="#edf1f6" stroke="none" stroke-width="2"/>
+<rect x="926" y="391" width="36" height="36" rx="3" fill="#198477" stroke="none" stroke-width="2"/>
+<rect x="1010" y="250" width="85" height="80" rx="12" fill="#edf2fb" stroke="#4264ad" stroke-width="2"/>
+<text x="1052" y="300" font-size="24" fill="#4264ad" text-anchor="middle" font-weight="700">CLS</text>
+<text x="1052" y="370" font-size="23" fill="#198477" text-anchor="middle" font-weight="400">语义</text>
+<text x="1052" y="412" font-size="23" fill="#198477" text-anchor="middle" font-weight="400">空间</text>
+</svg>

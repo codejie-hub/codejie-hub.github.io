@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">DINO：教师看全局，学生联系局部与全局</title><desc id="desc">教学示意 L=2；教师的两个视图共享参数，学生的四个视图也共享参数。根据文章整理的教学示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="52" font-size="30" fill="#253247" text-anchor="start" font-weight="700">DINO：教师看全局，学生联系局部与全局</text>
+<text x="40" y="88" font-size="19" fill="#637084" text-anchor="start" font-weight="400">教学示意 L=2；教师的两个视图共享参数，学生的四个视图也共享参数</text>
+<text x="46" y="148" font-size="23" fill="#253247" text-anchor="start" font-weight="700">监督矩阵</text>
+<text x="340" y="178" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="700">学生 g₁</text>
+<text x="510" y="178" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="700">学生 g₂</text>
+<text x="680" y="178" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="700">学生 ℓ₁</text>
+<text x="850" y="178" font-size="23" fill="#4264ad" text-anchor="middle" font-weight="700">学生 ℓ₂</text>
+<text x="155" y="258" font-size="24" fill="#198477" text-anchor="middle" font-weight="700">教师 g₁</text>
+<rect x="270" y="212" width="140" height="82" rx="12" fill="#f3f4f6" stroke="#d7dfe9" stroke-width="2"/>
+<text x="340" y="263" font-size="26" fill="#8892a2" text-anchor="middle" font-weight="400">跳过</text>
+<rect x="440" y="212" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="510" y="263" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<rect x="610" y="212" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="680" y="263" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<rect x="780" y="212" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="850" y="263" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<text x="155" y="373" font-size="24" fill="#198477" text-anchor="middle" font-weight="700">教师 g₂</text>
+<rect x="270" y="327" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="340" y="378" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<rect x="440" y="327" width="140" height="82" rx="12" fill="#f3f4f6" stroke="#d7dfe9" stroke-width="2"/>
+<text x="510" y="378" font-size="26" fill="#8892a2" text-anchor="middle" font-weight="400">跳过</text>
+<rect x="610" y="327" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="680" y="378" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<rect x="780" y="327" width="140" height="82" rx="12" fill="#edf7f3" stroke="#198477" stroke-width="2"/>
+<text x="850" y="378" font-size="26" fill="#198477" text-anchor="middle" font-weight="400">监督</text>
+<text x="500" y="467" font-size="26" fill="#253247" text-anchor="middle" font-weight="400">每个教师监督：另一全局视图 + 全部局部视图</text>
+<text x="500" y="515" font-size="25" fill="#b57836" text-anchor="middle" font-weight="700">L=2 → 6 项    ·    默认 L=8 → 18 项</text>
+<path d="M40,564 L960,564" fill="none" stroke="#e2e7ef" stroke-width="1"/>
+<text x="40" y="596" font-size="18" fill="#69778a" text-anchor="start" font-weight="400">同一图像内配对；教师目标停止梯度，学生通过交叉熵更新。</text>
+</svg>
