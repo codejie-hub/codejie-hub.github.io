@@ -19,7 +19,10 @@
       else sessionStorage.setItem('mode', resolved);
       if (persist) localStorage.setItem('cj-theme', next);
     } catch { /* Theme remains usable when storage is unavailable. */ }
-    window.postMessage({ id: 'theme-mode' }, location.origin);
+    window.postMessage({ id: 'theme-mode', theme: resolved }, location.origin);
+    document.querySelectorAll('[data-demo-frame] iframe').forEach((frame) => {
+      try { frame.contentWindow?.postMessage({ id: 'theme-mode', theme: resolved }, location.origin); } catch { /* ignore */ }
+    });
   };
   apply(preference);
   system.addEventListener('change', () => apply(preference));

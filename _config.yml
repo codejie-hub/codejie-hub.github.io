@@ -214,6 +214,7 @@ exclude:
   - docs
   - tools
   - reports
+  - assets/images/covers/*.svg
   - README.md
   - LICENSE
   - purgecss.js

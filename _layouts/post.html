@@ -120,9 +120,13 @@ script_includes:
     </dialog>
   {% endif %}
 
+  {% include post-series.html position="top" %}
+
   <div class="content">
     {{ content }}
   </div>
+
+  {% include post-series.html position="bottom" %}
 
   <div class="post-tail-wrapper text-muted">
     <!-- categories -->

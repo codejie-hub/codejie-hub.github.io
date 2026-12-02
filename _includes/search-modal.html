@@ -1,0 +1,42 @@
+<dialog
+  id="cj-search-dialog"
+  class="cj-search-dialog"
+  data-index-url="{{ '/assets/js/data/search-index.json' | relative_url }}"
+  data-baseurl="{{ site.baseurl | default: '' }}"
+  aria-label="站内搜索"
+>
+  <div class="cj-search-panel">
+    <div class="cj-search-bar">
+      <i class="fas fa-search cj-search-bar__icon" aria-hidden="true"></i>
+      <input
+        id="cj-search-input"
+        class="cj-search-bar__input"
+        type="text"
+        inputmode="search"
+        placeholder="搜索文章、章节标题、标签、ROADMAP 或演示..."
+        aria-label="搜索文章与章节"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="cj-search-bar__clear" data-search-clear hidden aria-label="清空搜索词">
+        <i class="fas fa-times-circle" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="cj-search-bar__close" data-search-close aria-label="关闭搜索">
+        <kbd>ESC</kbd>
+      </button>
+    </div>
+
+    <div class="cj-search-body" data-search-body>
+      <div class="cj-search-results" id="cj-search-results" role="listbox" aria-label="搜索结果"></div>
+    </div>
+
+    <div class="cj-search-foot">
+      <span class="cj-search-foot__hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </span>
+      <span class="cj-search-foot__status" data-search-status aria-live="polite"></span>
+    </div>
+  </div>
+</dialog>

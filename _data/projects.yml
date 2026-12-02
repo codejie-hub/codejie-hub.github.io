@@ -1,0 +1,68 @@
+- title: Robot Kinematics Lab
+  category: Control · Manipulation
+  year: "2026"
+  image: /assets/images/demos/robot-kinematics-7dof.jpg
+  alt: 七自由度机械臂运动学交互演示
+  description: 用交互动画理解坐标系变换、欧拉角万向锁与七自由度机械臂的正逆运动学。
+  demos:
+    - label: 7-DOF 正运动学
+      url: /assets/demos/robot-kinematics-7dof.html
+    - label: 坐标系变换
+      url: /assets/demos/robot-kinematics-transform.html
+    - label: 欧拉角与万向锁
+      url: /assets/demos/robot-kinematics-gimbal.html
+  article:
+    label: 阅读文章
+    url: /posts/robot-kinematics/
+
+- title: ViT-VS Feature Binning
+  category: Visual Servoing
+  year: "2026"
+  image: /assets/images/demos/vit-vs-feature-binning.jpg
+  alt: ViT-VS 分层特征分箱交互式可视化
+  description: 拆解语义视觉伺服中的分层特征分箱，交互观察局部邻域聚合、描述子拼接与空间匹配。
+  demos:
+    - label: 打开演示
+      url: /assets/demos/vit-vs-feature-binning.html
+  article:
+    label: 阅读文章
+    url: /posts/visual-servoing-survey/
+
+- title: 3D Gaussian Ellipsoid
+  category: 3D Vision
+  year: "2026"
+  image: /assets/images/demos/3d-gaussian-ellipsoid.jpg
+  alt: 单个 3D 高斯椭球参数交互演示
+  description: 调节三维高斯的尺度、四元数旋转、不透明度与相机视角，直观理解 3DGS 的几何参数与二维投影。
+  demos:
+    - label: 打开演示
+      url: /assets/demos/3d-gaussian-ellipsoid.html
+  article:
+    label: 阅读文章
+    url: /posts/3DGSS/
+
+- title: Semantic Gaussian Grasp
+  category: Robot Grasping
+  year: "2026"
+  image: /assets/images/demos/semantic-gaussian-grasp.jpg
+  alt: 语义高斯场与机器人抓取交互演示
+  description: 探索三维高斯表示、语义特征与机器人抓取之间的连接，展示从场景表示到候选抓取的过程。
+  demos:
+    - label: 打开演示
+      url: /assets/demos/semantic-gaussian-grasp.html
+  article:
+    label: 阅读文章
+    url: /posts/VGGT/
+
+- title: Flow Matching · Action Playground
+  category: Action Generation
+  year: "2026"
+  image: /assets/images/demos/flow-matching-ot.jpg
+  alt: Flow Matching 随机配对条件插值演示
+  description: 拖动时间观察随机配对的条件插值与速度标签；此原型不表示 OT 解，也不表示训练后模型的生成轨迹。
+  demos:
+    - label: 打开演示
+      url: /assets/demos/flow-matching-ot.html
+  article:
+    label: 阅读文章
+    url: /posts/flowmatching/

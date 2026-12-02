@@ -4,8 +4,14 @@ layout: default
 
 {% assign roadmap = site.data.roadmap %}
 {% assign paper_count = 0 %}
+{% assign noted_count = 0 %}
 {% for route in roadmap.routes %}
   {% assign paper_count = paper_count | plus: route.papers.size %}
+  {% for paper in route.papers %}
+    {% if paper.note %}
+      {% assign noted_count = noted_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
 {% endfor %}
 
 <article class="section-page roadmap-page" data-roadmap>
@@ -26,7 +32,7 @@ layout: default
   <section class="roadmap-foundations" aria-labelledby="foundations-title">
     <div class="roadmap-section-heading">
       <h2 id="foundations-title"><span class="roadmap-section-tag">START</span> 建立共同基础</h2>
-      <p>按需补齐，不必顺序读完。</p>
+      <p>按需补齐，不必顺序读完；已串联具身学习系列与视觉表征基础。</p>
     </div>
     <div class="roadmap-foundation-grid">
       {% for foundation in roadmap.foundations %}
@@ -66,7 +72,19 @@ layout: default
 
     <div class="roadmap-legend">
       <p role="status" aria-live="polite" aria-atomic="true" data-roadmap-status>{{ roadmap.routes.size }} 条路线 · {{ paper_count }} 篇论文</p>
-      <span><i class="roadmap-note-dot" aria-hidden="true"></i> 已有站内精读</span>
+      <div class="roadmap-legend__actions">
+        <span><i class="roadmap-note-dot" aria-hidden="true"></i> 已有站内精读</span>
+        <button
+          type="button"
+          class="roadmap-noted-toggle"
+          data-roadmap-noted-only
+          aria-pressed="false"
+          aria-controls="roadmap-tracks"
+          hidden
+        >
+          仅看已有精读（{{ noted_count }}）
+        </button>
+      </div>
     </div>
 
     <div class="roadmap-tracks" id="roadmap-tracks">
@@ -83,20 +101,33 @@ layout: default
           <div class="roadmap-track__body">
             <ol class="roadmap-steps" style="--step-count: {{ route.papers.size }}" aria-label="{{ route.label }}建议阅读顺序">
               {% for paper in route.papers %}
-                <li class="roadmap-step{% if paper.note %} roadmap-step--noted{% endif %}" data-roadmap-paper>
+                <li class="roadmap-step{% if paper.note %} roadmap-step--noted{% endif %}" data-roadmap-paper{% if paper.note %} data-roadmap-noted="true"{% endif %}>
                   <span class="roadmap-step__dot" aria-hidden="true"></span>
                   <div class="roadmap-step__meta"><span>{{ paper.year }}</span>{% if paper.note %}<span class="roadmap-step__badge">精读</span>{% endif %}</div>
-                  <h4><a href="{% if paper.note %}{{ paper.note | relative_url }}{% else %}{{ paper.url }}{% endif %}">{{ paper.title }}</a></h4>
+                  <h4>
+                    <a href="{% if paper.note %}{{ paper.note | relative_url }}{% else %}{{ paper.url }}{% endif %}"{% unless paper.note %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ paper.title }}</a>
+                  </h4>
                   <p>{{ paper.topic }}</p>
                   <div class="roadmap-step__links">
-                    <a href="{{ paper.url }}" aria-label="{{ paper.title }} 原论文">论文 <span aria-hidden="true">↗</span></a>
-                    <a href="{{ paper.code }}" aria-label="{{ paper.title }} 官方代码">代码 <span aria-hidden="true">↗</span></a>
+                    <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ paper.title }} 原论文">论文 <span aria-hidden="true">↗</span></a>
+                    <a href="{{ paper.code }}" target="_blank" rel="noopener noreferrer" aria-label="{{ paper.title }} 官方代码">代码 <span aria-hidden="true">↗</span></a>
                     {% if paper.note %}<a href="{{ paper.note | relative_url }}" class="roadmap-step__note" aria-label="{{ paper.title }} 站内精读">精读 <span aria-hidden="true">→</span></a>{% endif %}
                   </div>
                 </li>
               {% endfor %}
             </ol>
+            <p class="roadmap-track__empty" data-roadmap-track-empty hidden>当前路线暂无单篇代表论文的直接精读，可先阅读下方「站内延伸」或方向综述。</p>
             <p class="roadmap-experiment"><span>第一个实验</span>{{ route.experiment }}</p>
+            {% if route.related_notes and route.related_notes.size > 0 %}
+              <div class="roadmap-related">
+                <span>站内延伸</span>
+                <div class="roadmap-related__links">
+                  {% for note in route.related_notes %}
+                    <a href="{{ note.url | relative_url }}">{{ note.title }} <span aria-hidden="true">→</span></a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
           </div>
         </section>
       {% endfor %}

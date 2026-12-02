@@ -1,0 +1,21 @@
+focus_areas:
+  - number: "01"
+    title: VLA 与机器人操作
+    description: 围绕机器人抓取与操作，整理视觉、语言、动作生成与真实执行的完整链路。
+    url: /blog/#blog-domain-vla
+  - number: "02"
+    title: 视觉伺服与机器人控制
+    description: 研究视觉反馈、状态估计、运动控制与强化学习驱动的闭环操作方法。
+    url: /blog/#blog-domain-visual-servoing
+  - number: "03"
+    title: 大模型基础与三维感知
+    description: 关注视觉语言模型、生成式建模、环境预测与面向机器人决策的表征学习。
+    url: /blog/#blog-domain-multimodal-models
+
+featured_posts:
+  - slug: robot-manipulation-survey
+    badge: 研究综述
+  - slug: robot-kinematics
+    badge: 交互教程
+  - slug: pi0.5
+    badge: 前沿精读

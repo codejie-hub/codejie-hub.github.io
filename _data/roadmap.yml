@@ -3,28 +3,46 @@ survey_url: /posts/robot-manipulation-survey/
 years: 2023–2026
 foundations:
   - number: "01"
-    title: 运动与控制
-    description: 理解动作如何落到机器人上
+    title: 运动与接触控制
+    description: 理解坐标变换、轨迹控制与柔顺接触如何落到机器人上
     links:
       - {title: 机器人运动学, url: /posts/robot-kinematics/}
       - {title: PID 与 MPC, url: /posts/pid-mpc-control/}
+      - {title: 接触与阻抗控制, url: /posts/embodied-contact-control/}
   - number: "02"
-    title: 视觉与语言
-    description: 理解多模态信息怎样融合
+    title: 视觉表征与三维几何
+    description: 建立自监督视觉特征与三维抓取位姿的几何基础
+    links:
+      - {title: DINO, url: /posts/dino/}
+      - {title: DINOv2, url: /posts/dinov2/}
+      - {title: 三维抓取几何, url: /posts/embodied-grasp-geometry/}
+  - number: "03"
+    title: 多模态与视觉伺服
+    description: 理解多模态融合、视觉反馈闭环与语义对齐
     links:
       - {title: Transformer, url: /posts/transformer/}
       - {title: Robot + LLM, url: /posts/roboLLM/}
-  - number: "03"
-    title: 生成式策略
-    description: 从观测生成连续动作序列
+      - {title: ViT-VS 视觉伺服, url: /posts/visual-servoing-survey/}
+  - number: "04"
+    title: 模仿学习与生成策略
+    description: 从行为克隆闭环到条件生成连续动作序列
     links:
+      - {title: 模仿学习闭环, url: /posts/embodied-imitation-learning/}
       - {title: Diffusion Policy, url: /posts/diffusion-policy/}
       - {title: Flow Matching, url: /posts/flowmatching/}
-  - number: "04"
-    title: 奖励与交互
-    description: 理解策略如何从执行中改进
+  - number: "05"
+    title: 三维场景与世界模型
+    description: 建模环境几何、潜空间动力学与滚动规划
+    links:
+      - {title: 世界模型与规划, url: /posts/embodied-world-models/}
+      - {title: 3D Gaussian Splatting, url: /posts/3DGSS/}
+      - {title: VGGT, url: /posts/VGGT/}
+  - number: "06"
+    title: 奖励、离线与交互学习
+    description: 理解策略如何从离线经验与人类纠偏中持续改进
     links:
       - {title: 强化学习基础, url: /posts/rl-base/}
+      - {title: 离线强化学习, url: /posts/embodied-offline-rl/}
       - {title: HIL-SERL, url: /posts/hilserl/}
 
 routes:
@@ -34,6 +52,10 @@ routes:
     color: "#4d6bd8"
     question: 从示范出发，让策略适应空间变化。
     experiment: 固定示范数量，分别改变物体位置、方向和尺度，比较表示与几何先验的贡献。
+    related_notes:
+      - {title: 模仿学习闭环教程, url: /posts/embodied-imitation-learning/}
+      - {title: 三维抓取几何, url: /posts/embodied-grasp-geometry/}
+      - {title: Flow Matching 原理推导, url: /posts/flowmatching/}
     papers:
       - title: Diffusion Policy
         year: 2023
@@ -73,6 +95,10 @@ routes:
     color: "#8060ba"
     question: 把视觉语言知识转化为可执行的动作。
     experiment: 固定数据与评测协议，对比动作分块、微调方式、闭环延迟和任务成功率。
+    related_notes:
+      - {title: π₀ 流式动作基础模型, url: /posts/pi0/}
+      - {title: Robot + LLM 调研综述, url: /posts/roboLLM/}
+      - {title: DINOv2 视觉表征, url: /posts/dinov2/}
     papers:
       - title: OpenVLA-OFT
         year: 2025
@@ -107,6 +133,10 @@ routes:
     color: "#178578"
     question: 用几何约束或未来预测帮助选择动作。
     experiment: 比较加入推理前后的成功率、恢复能力和完整闭环延迟，检验预测是否真正改善控制。
+    related_notes:
+      - {title: 世界模型与规划教程, url: /posts/embodied-world-models/}
+      - {title: VGGT 多视图几何, url: /posts/VGGT/}
+      - {title: Prior Depth Anything, url: /posts/priorDA/}
     papers:
       - title: ReKep
         year: 2024
@@ -130,6 +160,10 @@ routes:
     color: "#b8762e"
     question: 让数据、动作表示与机器人本体对齐。
     experiment: 从少量双臂任务开始，比较示范规模、预训练初始化和本体适配的作用。
+    related_notes:
+      - {title: 机器人运动学教程, url: /posts/robot-kinematics/}
+      - {title: ART-VS 分块视觉伺服, url: /posts/art-vs/}
+      - {title: CNS 神经视觉伺服, url: /posts/cns/}
     papers:
       - title: Mobile ALOHA
         year: 2024
@@ -153,6 +187,9 @@ routes:
     color: "#bd647c"
     question: 从跟踪动作，到在接触中及时纠偏。
     experiment: 选择接触明确的任务，加入可控扰动，记录恢复时间以及设备允许测量的接触力峰值。
+    related_notes:
+      - {title: 接触与阻抗控制教程, url: /posts/embodied-contact-control/}
+      - {title: PID 与 MPC 控制, url: /posts/pid-mpc-control/}
     papers:
       - title: DexTrack
         year: 2025
@@ -171,6 +208,9 @@ routes:
     color: "#688638"
     question: 通过交互和人的纠正改进已有策略。
     experiment: 固定初始策略和交互预算，分别观察成功率、失败恢复与人工干预次数。
+    related_notes:
+      - {title: 离线强化学习 CQL 与 IQL, url: /posts/embodied-offline-rl/}
+      - {title: 强化学习基础主线, url: /posts/rl-base/}
     papers:
       - title: HIL-SERL
         year: 2024
@@ -190,6 +230,8 @@ routes:
     color: "#51809c"
     question: 扩展示范覆盖，并检验真实的泛化能力。
     experiment: 分开训练与测试的物体、布局和随机化条件，比较数据规模与多样性的作用。
+    related_notes:
+      - {title: 模仿学习数据与评估协议, url: /posts/embodied-imitation-learning/}
     papers:
       - title: UMI
         year: 2024

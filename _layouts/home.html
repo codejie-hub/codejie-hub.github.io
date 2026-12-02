@@ -1,15 +1,48 @@
 ---
 layout: default
-refactor: true
 ---
 
 {% include lang.html %}
 
+{% assign home_data = site.data.home %}
 {% assign visible_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
-{% assign featured_posts = visible_posts | slice: 0, 3 %}
 
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+{% assign featured_posts = '' | split: '' %}
+{% assign featured_badges = '' | split: '' %}
+{% assign featured_urls = '' | split: '' %}
+
+{% if home_data and home_data.featured_posts %}
+  {% for entry in home_data.featured_posts %}
+    {% assign target_url = '/posts/' | append: entry.slug | append: '/' %}
+    {% assign matched = visible_posts | where: 'url', target_url | first %}
+    {% if matched %}
+      {% assign featured_posts = featured_posts | push: matched %}
+      {% assign featured_badges = featured_badges | push: entry.badge %}
+      {% assign featured_urls = featured_urls | push: matched.url %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if featured_posts.size == 0 %}
+  {% assign featured_posts = visible_posts | slice: 0, 3 %}
+  {% for item in featured_posts %}
+    {% assign featured_badges = featured_badges | push: '' %}
+    {% assign featured_urls = featured_urls | push: item.url %}
+  {% endfor %}
+{% endif %}
+
+{% assign all_pinned = '' | split: '' %}
+{% assign all_normal = '' | split: '' %}
+{% for item in visible_posts %}
+  {% unless featured_urls contains item.url %}
+    {% if item.pin == true %}
+      {% assign all_pinned = all_pinned | push: item %}
+    {% else %}
+      {% assign all_normal = all_normal | push: item %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+
 {% assign posts = '' | split: '' %}
 {% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
 {% assign visible_end = visible_start | plus: paginator.per_page %}
@@ -21,30 +54,43 @@ refactor: true
     {% assign pinned_size = all_pinned.size | minus: visible_start %}
   {% endif %}
 
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
+  {% assign pinned_last = visible_start | plus: pinned_size | minus: 1 %}
+  {% for i in (visible_start..pinned_last) %}
     {% assign posts = posts | push: all_pinned[i] %}
   {% endfor %}
 {% else %}
   {% assign pinned_size = 0 %}
 {% endif %}
 
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-{% if normal_size > 0 %}
+{% assign normal_needed = paginator.per_page | minus: pinned_size %}
+{% if normal_needed > 0 %}
   {% if pinned_size > 0 %}
     {% assign normal_start = 0 %}
   {% else %}
     {% assign normal_start = visible_start | minus: all_pinned.size %}
   {% endif %}
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
+  {% if normal_start < all_normal.size %}
+    {% assign normal_end = normal_start | plus: normal_needed | minus: 1 %}
+    {% assign max_normal_index = all_normal.size | minus: 1 %}
+    {% if normal_end > max_normal_index %}
+      {% assign normal_end = max_normal_index %}
+    {% endif %}
+    {% for i in (normal_start..normal_end) %}
+      {% assign posts = posts | push: all_normal[i] %}
+    {% endfor %}
+  {% endif %}
 {% endif %}
+
+{% assign roadmap = site.data.roadmap %}
+{% assign roadmap_paper_count = 0 %}
+{% for route in roadmap.routes %}
+  {% assign roadmap_paper_count = roadmap_paper_count | plus: route.papers.size %}
+{% endfor %}
 
 <div class="home-page">
   {% if paginator.page == 1 %}
     <div class="home-wash" aria-hidden="true">
-      <img src="{{ site.avatar | relative_url }}" alt="">
+      <img src="{{ site.avatar | relative_url }}" alt="" decoding="async">
     </div>
 
     <section class="home-hero" aria-labelledby="home-title">
@@ -63,6 +109,8 @@ refactor: true
         src="{{ site.avatar | relative_url }}"
         width="320"
         height="320"
+        fetchpriority="high"
+        decoding="async"
         alt="{{ site.social.name }} 的头像"
       >
 
@@ -92,36 +140,18 @@ refactor: true
       </div>
 
       <ol class="focus-list">
-        <li>
-          <a href="{{ '/blog/' | relative_url }}#blog-domain-vla">
-            <span class="focus-list__num">01</span>
-            <span class="focus-list__copy">
-              <strong>VLA 与机器人操作</strong>
-              <span>围绕机器人抓取与操作，整理视觉、语言、动作生成与真实执行的完整链路。</span>
-            </span>
-            <span class="focus-list__arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/blog/' | relative_url }}#blog-domain-visual-servoing">
-            <span class="focus-list__num">02</span>
-            <span class="focus-list__copy">
-              <strong>视觉伺服与机器人控制</strong>
-              <span>研究视觉反馈、状态估计、运动控制与强化学习驱动的闭环操作方法。</span>
-            </span>
-            <span class="focus-list__arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/blog/' | relative_url }}#blog-domain-multimodal-models">
-            <span class="focus-list__num">03</span>
-            <span class="focus-list__copy">
-              <strong>大模型基础与三维感知</strong>
-              <span>关注视觉语言模型、生成式建模、环境预测与面向机器人决策的表征学习。</span>
-            </span>
-            <span class="focus-list__arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
+        {% for focus in home_data.focus_areas %}
+          <li>
+            <a href="{{ focus.url | relative_url }}">
+              <span class="focus-list__num">{{ focus.number }}</span>
+              <span class="focus-list__copy">
+                <strong>{{ focus.title }}</strong>
+                <span>{{ focus.description }}</span>
+              </span>
+              <span class="focus-list__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        {% endfor %}
       </ol>
     </section>
 
@@ -131,9 +161,9 @@ refactor: true
         <h2 id="home-roadmap-title">从论文出发，找到你的研究路线</h2>
         <a href="{{ '/roadmap/' | relative_url }}">探索 ROADMAP →</a>
       </div>
-      <p>七条方向，24 篇代表论文。连接基础知识、专题精读与第一个实验。</p>
+      <p>{{ roadmap.routes.size }} 条方向，{{ roadmap_paper_count }} 篇代表论文。连接基础知识、专题精读与第一个实验。</p>
       <nav class="home-roadmap__routes" aria-label="研究路线快捷入口">
-        {% for route in site.data.roadmap.routes %}
+        {% for route in roadmap.routes %}
           <a href="{{ '/roadmap/' | relative_url }}#{{ route.id }}" style="--route-color: {{ route.color }}">{{ route.label }}</a>
         {% endfor %}
       </nav>
@@ -147,18 +177,22 @@ refactor: true
 
       <div class="featured-grid">
         {% for post in featured_posts %}
+          {% assign featured_badge = featured_badges[forloop.index0] %}
           {% assign featured_src = post.image.path | default: post.image %}
           {% unless featured_src contains '://' %}
             {% assign featured_src = post.media_subpath | append: '/' | append: featured_src | replace: '//', '/' | relative_url %}
           {% endunless %}
           <a class="featured-card" href="{{ post.url | relative_url }}">
             {% if featured_src %}
-              <img src="{{ featured_src }}" alt="{{ post.image.alt | default: post.title | xml_escape }}" loading="lazy">
+              <img src="{{ featured_src }}" alt="{{ post.image.alt | default: post.title | xml_escape }}" width="1200" height="630" loading="lazy" decoding="async">
             {% endif %}
             <span class="featured-card__body">
               <span class="featured-card__meta">
-                {% include datetime.html date=post.date lang=lang %}
-                {% if post.categories.size > 0 %} · {{ post.categories | first }}{% endif %}
+                {% if featured_badge != '' %}<span class="featured-card__badge">{{ featured_badge }}</span>{% endif %}
+                <span>
+                  {% include datetime.html date=post.date lang=lang %}
+                  {% if post.categories.size > 0 %} · {{ post.categories | first }}{% endif %}
+                </span>
               </span>
               <strong>{{ post.title }}</strong>
               <span class="featured-card__desc">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 92 }}</span>
@@ -175,33 +209,37 @@ refactor: true
       {% if paginator.page == 1 %}<a href="{{ '/archives/' | relative_url }}">按时间浏览 →</a>{% endif %}
     </div>
 
-    <div class="post-list" id="post-list">
-      {% for post in posts %}
-        {% assign post_src = post.image.path | default: post.image %}
-        {% unless post_src contains '://' %}
-          {% assign post_src = post.media_subpath | append: '/' | append: post_src | replace: '//', '/' | relative_url %}
-        {% endunless %}
+    {% if posts.size > 0 %}
+      <div class="post-list" id="post-list">
+        {% for post in posts %}
+          {% assign post_src = post.image.path | default: post.image %}
+          {% unless post_src contains '://' %}
+            {% assign post_src = post.media_subpath | append: '/' | append: post_src | replace: '//', '/' | relative_url %}
+          {% endunless %}
 
-        <article class="post-row">
-          <a class="post-row__link" href="{{ post.url | relative_url }}">
-            {% if post_src %}
-              <span class="post-row__cover" aria-hidden="true">
-                <img src="{{ post_src }}" alt="" loading="lazy">
+          <article class="post-row">
+            <a class="post-row__link" href="{{ post.url | relative_url }}">
+              {% if post_src %}
+                <span class="post-row__cover" aria-hidden="true">
+                  <img src="{{ post_src }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                </span>
+              {% endif %}
+              <span class="post-row__body">
+                <span class="post-row__meta">
+                  {% include datetime.html date=post.date lang=lang %}
+                  {% if post.categories.size > 0 %} · {{ post.categories | first }}{% endif %}
+                  {% if post.pin %} · 置顶{% endif %}
+                </span>
+                <strong>{{ post.title }}</strong>
+                <span>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 148 }}</span>
               </span>
-            {% endif %}
-            <span class="post-row__body">
-              <span class="post-row__meta">
-                {% include datetime.html date=post.date lang=lang %}
-                {% if post.categories.size > 0 %} · {{ post.categories | first }}{% endif %}
-                {% if post.pin %} · 置顶{% endif %}
-              </span>
-              <strong>{{ post.title }}</strong>
-              <span>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 148 }}</span>
-            </span>
-          </a>
-        </article>
-      {% endfor %}
-    </div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">这一页没有更多文章，可前往 <a href="{{ '/blog/' | relative_url }}">全部文章</a> 浏览。</p>
+    {% endif %}
   </section>
 </div>
 

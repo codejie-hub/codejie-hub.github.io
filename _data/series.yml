@@ -1,0 +1,81 @@
+- id: embodied-learning
+  title: 具身智能学习系列
+  summary: 按“从示范出发 → 建立空间几何 → 理解接触 → 预测未来 → 改进决策”的顺序阅读，也可以按问题选读。
+  inline_included: true
+  items:
+    - slug: embodied-imitation-learning
+      title: 模仿学习：数据、动作与闭环
+      question: 为什么验证损失很低，机器人仍会失败？
+    - slug: embodied-grasp-geometry
+      title: 三维抓取：从深度到可执行位姿
+      question: 一个抓取候选还要通过哪些几何与物理检查？
+    - slug: embodied-contact-control
+      title: 接触控制：阻抗、导纳与力反馈
+      question: 怎样让机器人既到达目标，又合理地接触环境？
+    - slug: embodied-world-models
+      title: 世界模型：状态估计、想象与规划
+      question: 怎样把预测未来变成选择动作的依据？
+    - slug: embodied-offline-rl
+      title: 离线强化学习：从数据支持到策略改进
+      question: 怎样从固定经验中学习，又不相信虚高的价值？
+
+- id: visual-servoing
+  title: 视觉伺服方法演进系列
+  summary: 从经典 IBVS 与语义特征分箱出发，沿对应图时序建模走到高分辨率分块视觉伺服。
+  items:
+    - slug: visual-servoing-survey
+      title: ViT-VS：IBVS 推导与分层特征分箱
+      question: 如何把 DINOv2 语义匹配接入经典 IBVS 闭环？
+    - slug: cns
+      title: CNS：对应图、时序建模与距离解耦
+      question: 面对大视角差异与离群匹配，如何用图网络稳定伺服？
+    - slug: art-vs
+      title: ART-VS：粗粒度对齐到分块精定位
+      question: 怎样突破特征分辨率瓶颈，实现毫米级视觉伺服？
+
+- id: dino-representation
+  title: 视觉自监督表征系列
+  summary: 理解无标签自蒸馏为何能涌现语义与几何对应，以及如何提取用于具身感知的稠密特征。
+  items:
+    - slug: dino
+      title: DINO：无标签自蒸馏与语义涌现
+      question: 没有人工标注时，教师-学生自蒸馏如何避免表征坍塌？
+    - slug: dinov2
+      title: DINOv2：全局局部目标、Sinkhorn 与具身特征
+      question: DINOv2 如何兼顾全局判别能力与稠密局部对应？
+
+- id: pi-vla
+  title: Physical Intelligence VLA 系列
+  summary: 追踪从流式动作基础模型到异构数据共训练的开放世界 VLA 演进路径。
+  items:
+    - slug: pi0
+      title: π₀：VLA 流式动作基础模型
+      question: 如何用 VLM 骨干搭配 Flow Matching 动作专家生成连续高频动作？
+    - slug: pi0.5
+      title: π0.5：异构共训练与开放世界泛化
+      question: 怎样通过分层推理与多源数据共训练泛化到未见环境？
+
+- id: robot-control-basics
+  title: 机器人运动学与控制基础
+  summary: 打通从三维姿态、七自由度正逆运动学到反馈控制与滚动优化的底层链路。
+  items:
+    - slug: robot-kinematics
+      title: 机器人运动学：坐标变换、四元数与 7-DOF
+      question: 怎样无奇异地描述姿态并求解机械臂正逆运动学？
+    - slug: pid-mpc-control
+      title: 控制器：从 P、PI、PID 到 MPC
+      question: 经典反馈控制律与带约束的滚动时域优化各适合什么场景？
+
+- id: llm-foundations
+  title: 大模型核心架构与高效微调
+  summary: 从注意力手写实现到现代 LLM 组件演进，再到低秩参数高效微调机制。
+  items:
+    - slug: transformer
+      title: Transformer：从注意力机制到手写实现
+      question: 自注意力、掩码与残差归一化如何组成序列建模主干？
+    - slug: llms
+      title: LLM 组件：Tokenizer、RoPE 与 SwiGLU
+      question: 现代大语言模型相对原始 Transformer 做了哪些关键演进？
+    - slug: llm
+      title: LoRA 与 QLoRA：从矩阵形状到参数更新
+      question: 低秩适配与 4-bit 量化如何在受限显存下完成微调？

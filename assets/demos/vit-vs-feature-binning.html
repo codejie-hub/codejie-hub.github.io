@@ -196,7 +196,79 @@ th{background:#f8fafc}
 code{
   background:#f1f5f9;padding:2px 5px;border-radius:5px
 }
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111318;
+  --panel:#181b21;
+  --text:#eef0f4;
+  --muted:#a7afbd;
+  --line:#303641;
+  --blue:#6ea0ff;
+  --blue-weak:rgba(59,130,246,.22);
+  --green:#34d399;
+  --green-weak:rgba(16,185,129,.22);
+  --orange:#fbbf24;
+  --orange-weak:rgba(245,158,11,.22);
+  --red:#f87171;
+  --red-weak:rgba(239,68,68,.24);
+  --purple:#a78bfa;
+  --purple-weak:rgba(139,92,246,.22);
+  --gray:#64748b;
+}
+html[data-theme="dark"] .header{
+  background:linear-gradient(135deg,#182032,#201a30);
+  border-color:#2b364d;
+}
+html[data-theme="dark"] .header .subtitle{color:#cbd5e1}
+html[data-theme="dark"] button{background:#252a35;color:#eef0f4}
+html[data-theme="dark"] button.primary{background:#3b71e8;color:#fff}
+html[data-theme="dark"] button.secondary{background:#181b21;border-color:var(--line);color:#eef0f4}
+html[data-theme="dark"] .card{border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+html[data-theme="dark"] .note{background:rgba(59,130,246,.12)}
+html[data-theme="dark"] .warn{background:rgba(245,158,11,.12)}
+html[data-theme="dark"] .good{background:rgba(16,185,129,.12)}
+html[data-theme="dark"] .eq{background:#0b0e14;border:1px solid #262c36}
+html[data-theme="dark"] .step{background:#1f242d;border-color:var(--line);color:#cbd5e1}
+html[data-theme="dark"] .step.current{background:rgba(59,130,246,.22);border-color:#60a5fa;color:#bfdbfe}
+html[data-theme="dark"] .matrix{background:#242934}
+html[data-theme="dark"] .cell{background:#181b21;border-color:#384050;color:#eef0f4}
+html[data-theme="dark"] .tag{color:#94a3b8}
+html[data-theme="dark"] .legend-item{background:#1f242d;border-color:var(--line)}
+html[data-theme="dark"] .flow .box{background:#1f242d;border-color:var(--line);color:#eef0f4}
+html[data-theme="dark"] .flow .arrow{color:#94a3b8}
+html[data-theme="dark"] .badge.blue{color:#93c5fd}
+html[data-theme="dark"] .badge.green{color:#6ee7b7}
+html[data-theme="dark"] .badge.orange{color:#fcd34d}
+html[data-theme="dark"] .badge.red{color:#fca5a5}
+html[data-theme="dark"] .comp-panel{background:#1f242d;border-color:var(--line)}
+html[data-theme="dark"] .bar{background:#2d3442}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:var(--line)}
+html[data-theme="dark"] th{background:#1f242d}
+html[data-theme="dark"] .highlight-box{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+html[data-theme="dark"] code{background:#242934;color:#e2e8f0}
 </style>
+<script>
+(function(){
+  const mq=matchMedia('(prefers-color-scheme: dark)');
+  const resolveTheme=(explicit)=>{
+    if(explicit==='dark'||explicit==='light') return explicit;
+    try{
+      const saved=localStorage.getItem('cj-theme')||sessionStorage.getItem('mode');
+      if(saved==='dark'||saved==='light') return saved;
+    }catch{}
+    return mq.matches?'dark':'light';
+  };
+  const apply=(explicit)=>{
+    document.documentElement.dataset.theme=resolveTheme(explicit);
+  };
+  apply();
+  mq.addEventListener('change',()=>apply());
+  window.addEventListener('storage',()=>apply());
+  window.addEventListener('message',(e)=>{
+    if(e.data && e.data.id==='theme-mode') apply(e.data.theme);
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrapper">

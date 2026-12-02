@@ -1,0 +1,88 @@
+{% assign matched_series = nil %}
+{% assign current_index = -1 %}
+{% for series in site.data.series %}
+  {% for item in series.items %}
+    {% assign item_url = '/posts/' | append: item.slug | append: '/' %}
+    {% if page.url == item_url %}
+      {% assign matched_series = series %}
+      {% assign current_index = forloop.index0 %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% if matched_series %}{% break %}{% endif %}
+{% endfor %}
+
+{% if matched_series %}
+  {% assign total_items = matched_series.items.size %}
+  {% assign step_num = current_index | plus: 1 %}
+  {% if include.position == 'top' %}
+    {% unless matched_series.inline_included %}
+      <details class="post-series" data-post-series="{{ matched_series.id }}">
+        <summary>
+          <span class="post-series__title">{{ matched_series.title }}</span>
+          <span class="post-series__progress">第 {{ step_num }} / {{ total_items }} 篇 · 点击展开阅读路线</span>
+        </summary>
+        <div class="post-series__body">
+          {% if matched_series.summary %}
+            <p class="post-series__summary">{{ matched_series.summary }}</p>
+          {% endif %}
+          <ol class="post-series__list">
+            {% for item in matched_series.items %}
+              {% assign item_url = '/posts/' | append: item.slug | append: '/' %}
+              <li{% if page.url == item_url %} class="is-current"{% endif %}>
+                {% if page.url == item_url %}
+                  <strong>{{ item.title }}（本篇）</strong>
+                {% else %}
+                  <a href="{{ item_url | relative_url }}">{{ item.title }}</a>
+                {% endif %}
+                {% if item.question %}<span class="post-series__question">：{{ item.question }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </details>
+    {% endunless %}
+  {% elsif include.position == 'bottom' %}
+    {% assign prev_index = current_index | minus: 1 %}
+    {% assign next_index = current_index | plus: 1 %}
+    {% assign prev_item = nil %}
+    {% assign next_item = nil %}
+    {% if prev_index >= 0 %}
+      {% assign prev_item = matched_series.items[prev_index] %}
+    {% endif %}
+    {% if next_index < total_items %}
+      {% assign next_item = matched_series.items[next_index] %}
+    {% endif %}
+    <nav class="post-series-nav" aria-label="{{ matched_series.title }}上下篇">
+      <div class="post-series-nav__head">
+        <span class="post-series-nav__eyebrow">{{ matched_series.title }}</span>
+        <span class="post-series-nav__step">第 {{ step_num }} / {{ total_items }} 篇</span>
+      </div>
+      <div class="post-series-nav__grid">
+        {% if prev_item %}
+          <a class="post-series-nav__link post-series-nav__link--prev" href="{{ '/posts/' | append: prev_item.slug | append: '/' | relative_url }}">
+            <span>← 系列上一篇</span>
+            <strong>{{ prev_item.title }}</strong>
+          </a>
+        {% else %}
+          <div class="post-series-nav__link is-placeholder" aria-hidden="true">
+            <span>系列起点</span>
+            <strong>当前为本系列第 1 篇</strong>
+          </div>
+        {% endif %}
+
+        {% if next_item %}
+          <a class="post-series-nav__link post-series-nav__link--next" href="{{ '/posts/' | append: next_item.slug | append: '/' | relative_url }}">
+            <span>系列下一篇 →</span>
+            <strong>{{ next_item.title }}</strong>
+          </a>
+        {% else %}
+          <div class="post-series-nav__link is-placeholder post-series-nav__link--next" aria-hidden="true">
+            <span>系列收官</span>
+            <strong>已完成本系列全部 {{ total_items }} 篇</strong>
+          </div>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endif %}

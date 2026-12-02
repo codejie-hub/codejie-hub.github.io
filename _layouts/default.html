@@ -68,7 +68,8 @@ layout: compress
       {% include {{ _include_path }} %}
     {% endfor %}
 
-    {% include_cached search-loader.html lang=lang %}
+    {% include search-modal.html %}
+    <script src="{{ '/assets/js/search-modal.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/content.js' | relative_url }}" defer></script>
   </body>
 </html>
